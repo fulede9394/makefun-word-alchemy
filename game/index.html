@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Alchemy — fuse two words into one</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="game">
+  <header>
+    <div class="brand"><span class="flask">⚗</span> WORD ALCHEMY</div>
+    <div class="stats">
+      <div class="stat"><span class="label">SCORE</span><span class="value" id="score">0</span></div>
+      <div class="stat"><span class="label">ROUND</span><span class="value" id="round">1/10</span></div>
+      <div class="stat"><span class="label" id="streak">—</span><span class="value" id="fuses">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="board">
+      <div id="stage">
+        <div class="slot" id="slot-a">?</div>
+        <div class="plus">+</div>
+        <div class="slot" id="slot-b">?</div>
+        <div class="equals">=</div>
+        <div class="slot result" id="fuse-result">?</div>
+      </div>
+      <p id="feedback" class="banner">Pick two tiles — or press 1-8, then Enter.</p>
+      <div id="hand"></div>
+      <div class="actions">
+        <button id="fuse-btn">FUSE (Enter)</button>
+        <button id="clear-btn" class="ghost">CLEAR (Esc)</button>
+        <button id="how-btn" class="ghost">HOW TO PLAY</button>
+      </div>
+      <p class="hint">Click two tiles, or press their numbers 1-8. Two words that make one real compound word fuse — FIRE + FLY = FIREFLY. Wrong pairs fizzle and cost 5 points.</p>
+    </section>
+
+    <aside class="side">
+      <h2>THE GRIMOIRE</h2>
+      <p class="side-note">Every compound you forge is written here.</p>
+      <ul id="grimoire"></ul>
+    </aside>
+  </main>
+
+  <div id="menu" class="overlay">
+    <h1>WORD ALCHEMY</h1>
+    <p class="tagline">Two little words walk into the crucible.<br>One real word walks out.</p>
+    <div class="howto">
+      <p><b>THE TWIST</b> — You do not guess words. You <b>forge</b> them: pick two tiles that join into one real compound word. FIRE + FLY = FIREFLY. RAIN + BOW = RAINBOW. Over 200 compounds hide in the deck — and hub words like FIRE, SUN and WATER each fuse a dozen ways.</p>
+      <p><b>HOW TO PLAY</b> — Click two tiles (or press 1-8), then FUSE. A real compound scores 10 points per letter, plus a 5-point streak bonus. A wrong pair fizzles: −5 points, streak lost. The fused word stays in your hand. 10 rounds — the highest score wins.</p>
+      <p><b>CONTROLS</b> — Mouse: click tiles. Keyboard: 1-8 pick, Enter fuse, Esc clear, R new game, M sound.</p>
+    </div>
+    <button id="start-btn">START FORGING</button>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <h1 id="end-title">THE CRUCIBLE COOLS</h1>
+    <p id="end-sub"></p>
+    <p class="final">FINAL SCORE <span id="final-score">0</span></p>
+    <h2 class="best-title">YOUR BEST FUSIONS</h2>
+    <ul id="best-list"></ul>
+    <button id="again-btn">FORGE AGAIN (R)</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
